@@ -1,0 +1,10 @@
+
+.env
+.venv
+
+.DS_Store
+**/.DS_Store
+__pycache__
+**/__pycache__
+
+cdapython_log.txt

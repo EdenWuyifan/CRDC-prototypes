@@ -1,0 +1,65 @@
+table,column,data_type,nullable,description
+file,file_id,text,False,"A unique identifier for this file minted by CDA. May change release-to-release. Contains no semantically reliable content with one exception: in the case of a DICOM series from IDC, this field will contain the crdc_series_uuid assigned by IDC to that DICOM series. Note that this crdc_series_uuid may change from one IDC release version to the next, according to IDC's data processing and identification rules."
+file,access,text,True,Denotes controlled vs open access.
+file,anatomic_site,text,True,One or more anatomic sites described by this file.
+file,category,text,True,"General category of file data. In the case of DICOM series from IDC, this will be decoded from the DICOM Modality code assigned to the series."
+file,drs_uri,text,True,"A resolvable DRS URI minted for this file and maintained by DCF; prefix is ""drs://dg.4dfc:"". In the case of a DICOM series from IDC, this will be a comma-separated list of all DICOM-instance-level DRS URIs belonging to that series."
+file,file_description,text,True,Optional text describing this file.
+file,file_name,text,True,"File name or label (may optionally include local path prefix; this will not generally be a URI). In the case of DICOM series from IDC, this will be null."
+file,file_type,text,True,"File data type (like ""CT image"" or ""miRNA expression quantification""). In the case of a DICOM series from IDC, this will be a decoded ""SOPClassName"" string corresponding to the ""SOPClassUID"" code assigned to DICOM instances belonging to the series."
+file,format,text,True,"File format (like JPEG, PDF or CSV)."
+file,size,bigint,True,"File size in bytes. In the case of a DICOM series from IDC, the value in this field will be the sum of the sizes of all DICOM instances belonging to the series."
+file,tumor_vs_normal,text,True,One or more tumor/normal characterizations of tissue samples described by this file.
+mutation,case_id,text,True,The UUID of the GDC case record for to this mutation's subject.
+mutation,hgnc_id,text,True,"The string ""HGNC:"" followed by the integer identifier of the gene containing this mutation, assigned by the HUGO Gene Nomenclature Committee (HGNC)."
+mutation,transcript_id,text,True,"Identifier of a transcript or regulatory sequence containing this mutation, assigned by the EBI Ensembl genome database project."
+mutation,aliquot_barcode_normal,text,True,An identifier assigned internally by the originating research project to an aliquot derived from a normal tissue biopsy sample related to this mutation.
+mutation,aliquot_barcode_tumor,text,True,An identifier assigned internally by the originating research project to an aliquot derived from a tumor tissue biopsy sample related to this mutation.
+mutation,case_barcode,text,True,An identifier assigned internally by the originating research project to this mutation's subject.
+mutation,chromosome,text,True,Chromosome on which this mutation is located.
+mutation,dbsnp_rs,text,True,The reference SNP ID number assigned to this mutation by the NIH Single Nucleotide Polymorphism Database (dbSNP).
+mutation,entrez_gene_id,text,True,"Identifier of the gene containing this mutation, assigned by the NIH Entrez Molecular Sequence Database System."
+mutation,gene,text,True,"Identifier of the gene containing this mutation, assigned as an accession by the EBI Ensembl genome database project."
+mutation,hotspot,boolean,True,Is this gene or region more prone to mutations than other genes or regions?
+mutation,hugo_symbol,text,True,"Alphanumeric identifier of the gene containing this mutation, assigned by the HUGO Gene Nomenclature Committee (HGNC)."
+mutation,matched_norm_aliquot_uuid,text,True,The UUID of a GDC aliquot record derived from a normal tissue biopsy sample related to this mutation.
+mutation,mutation_status,text,True,Status of this mutation: somatic or germline.
+mutation,ncbi_build,text,True,Build name of the human reference genome (maintained by the NIH Genome Reference Consortium) used to contextualize this mutation.
+mutation,normal_submitter_uuid,text,True,The UUID of a GDC sample record for a normal tissue biopsy sample related to this mutation.
+mutation,one_consequence,text,True,"Transcriptional machinery affected by this mutation, e.g. ""stop_gained"" or ""5_prime_UTR_variant"" or ""synonymous_variant"" or ""intron_variant""."
+mutation,primary_site,text,True,"Anatomical site of the cancer under investigation, classified according to the Uber-anatomy ontology (UBERON)."
+mutation,reference_allele,text,True,The forward-strand sequence of the allele at this position in the reference genome.
+mutation,sample_barcode_normal,text,True,An identifier assigned internally by the originating research project to a normal tissue biopsy sample related to this mutation.
+mutation,sample_barcode_tumor,text,True,An identifier assigned internally by the originating research project to a tumor tissue biopsy sample related to this mutation.
+mutation,tumor_aliquot_uuid,text,True,The UUID of a GDC aliquot record derived from a tumor tissue biopsy sample related to this mutation.
+mutation,tumor_seq_allele1,text,True,The sequence of allele 1 at this position in the tumor genome.
+mutation,tumor_seq_allele2,text,True,The sequence of allele 2 at this position in the tumor genome.
+mutation,tumor_submitter_uuid,text,True,The UUID of a GDC sample record for a tumor tissue biopsy sample related to this mutation.
+mutation,variant_type,text,True,"Type of this mutation: SNP (single-nucleotide polymorphism: mutation is at one isolated nucleotide which differs from the reference genome); DNP, TNP and ONP (di-, tri- and oligonucleotide polymorphisms, indicating two, three, or four-or-more consecutive mutant nucleotides, respectively); INS (insertion of one or more nucleotides not found in reference); DEL (deletion of one or more nucleotides present in reference)."
+observation,age_at_observation,integer,True,"The approximate age at which this observation was made, computed directly as (year_of_observation - subject.year_of_birth). Resulting values may exhibit error margins based on upstream masking or transformation of subject.year_of_birth by upstream data managers to protect personally identifiable information."
+observation,diagnosis,text,True,"A disease with which this subject was diagnosed, classified according to the World Health Organization's ICD-O-3 coding system."
+observation,grade,text,True,A clinical characterization for this subject of how well-differentiated a tumor is from surrounding tissue.
+observation,morphology,text,True,"A clinical characterization for this subject of tumor morphology, classified according to the World Health Organization's ICD-O-3 coding system."
+observation,observed_anatomic_site,text,True,"Anatomic site observed, classified according to the Uber-anatomy ontology (UBERON)."
+observation,resection_anatomic_site,text,True,"Anatomic site from which material was sampled or removed, classified according to the Uber-anatomy ontology (UBERON)."
+observation,sex,text,True,Sex of the subject.
+observation,stage,text,True,"An estimate for this subject of the extent to which a cancer has grown and spread, classified according to the American Joint Committee on Cancer (AJCC)'s Tumor, lymph Node, and Metastasis (TNM) cancer staging system."
+observation,vital_status,text,True,"Vital status (at present, values are restricted to ""alive"" or ""dead"") of the subject."
+observation,year_of_observation,integer,True,The year this observation was made. Values may be masked or transformed by upstream data managers to protect personally identifiable information.
+project,project_id,text,False,A unique identifier for this project minted by CDA. May change release-to-release. Contains no semantically reliable content.
+project,project_name,text,False,Full project name.
+project,project_short_name,text,False,Short project name.
+project,project_type,text,False,"Project type: one of [ 'collection', 'dbgap_study', 'program', 'project', 'study' ]."
+subject,subject_id,text,False,"A unique identifier for this subject minted by CDA. May change release-to-release. Contains no semantically reliable content. (Project codes and acronyms appearing as substrings in subject IDs will, when present, accurately indicate a project that the subject participates in, but coverage isn't complete, level of project varies arbitrarily, and subject-in-project characterization is generally neither complete nor representative.)"
+subject,cause_of_death,text,True,The clinical cause of this subject's death.
+subject,ethnicity,text,True,This subject's self-identified ethnicity.
+subject,race,text,True,This subject's self-identified race.
+subject,species,text,True,Binomial (genus-species) or trinomial (genus-species-strain) scientific name of this subject's species.
+subject,year_of_birth,integer,True,The year this subject was born. Values may be masked or transformed by upstream data managers to protect personally identifiable information.
+subject,year_of_death,integer,True,The year this subject died. Values may be masked or transformed by upstream data managers to protect personally identifiable information.
+treatment,therapeutic_agent,text,True,A substance (medication) administered as part of this treatment.
+treatment,treatment_anatomic_site,text,True,"Anatomic site targeted by this treatment, classified according to the Uber-anatomy ontology (UBERON)."
+treatment,treatment_type,text,True,Type of treatment performed.
+upstream_identifiers,upstream_id,text,False,"One identifier, exactly as published by the specified upstream data source."
+upstream_identifiers,upstream_field,text,False,"What this identifier is called by the specified upstream data source, like for example ""case.submitter_id"" or ""participant.uuid"" or ""dicom_all.PatientID""."
+upstream_identifiers,upstream_source,text,False,The upstream data source from which this identifier was extracted by CDA.
